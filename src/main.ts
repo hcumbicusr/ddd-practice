@@ -1,8 +1,8 @@
 import { CreatePolicyCommand } from "./PolicyInssuance/Application/Create/CreatePolicyCommand";
 import { CreatePolicyCommandHandler } from "./PolicyInssuance/Application/Create/CreatePolicyCommandHandler";
 import { Client } from "./PolicyInssuance/Domain/Client";
-import { ClientEmail } from "./PolicyInssuance/Domain/ValueObject/ClientEmail";
-import { StringValue } from "./PolicyInssuance/Domain/ValueObject/StringValue";
+import { ClientEmail } from "./PolicyInssuance/Domain/ValueObjects/ClientEmail";
+import { StringValue } from "./PolicyInssuance/Domain/ValueObjects/StringValue";
 import { InMemoryRepositoryImpl } from "./PolicyInssuance/Infrastructure/InMemoryRepositoryImpl";
 
 async function main() {

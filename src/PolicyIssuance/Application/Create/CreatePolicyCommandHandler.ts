@@ -1,8 +1,8 @@
 import { Client } from "../../Domain/Client";
 import { PolicyRepository } from "../../Domain/Contracts/PolicyRepository";
 import { Policy } from "../../Domain/Policy";
-import { ClientEmail } from "../../Domain/ValueObject/ClientEmail";
-import { StringValue } from "../../Domain/ValueObject/StringValue";
+import { ClientEmail } from "../../Domain/ValueObjects/ClientEmail";
+import { StringValue } from "../../Domain/ValueObjects/StringValue";
 import { CreatePolicyCommand } from "./CreatePolicyCommand";
 
 export class CreatePolicyCommandHandler {

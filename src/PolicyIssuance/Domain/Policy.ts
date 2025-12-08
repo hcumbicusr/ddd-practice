@@ -1,8 +1,8 @@
 import { Client } from "./Client";
-import { PeriodInssuance } from "./ValueObject/PeriodInssuance";
-import { PolicyId } from "./ValueObject/PolicyId";
-import { PolicyPremium } from "./ValueObject/PolicyPremium";
-import { PolicyStatus } from "./ValueObject/PolicyStatus";
+import { PeriodInssuance } from "./ValueObjects/PeriodInssuance";
+import { PolicyId } from "./ValueObjects/PolicyId";
+import { PolicyPremium } from "./ValueObjects/PolicyPremium";
+import { PolicyStatus } from "./ValueObjects/PolicyStatus";
 
 // 1
 export class Policy {

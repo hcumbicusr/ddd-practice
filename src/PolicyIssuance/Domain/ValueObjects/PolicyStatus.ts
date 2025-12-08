@@ -9,7 +9,7 @@ export class PolicyStatus {
     }
 
     private isValidPolicyStatus(value: string) {
-        if (!['VIGENTE', 'NO VIGENTE'].includes(value)) {
+        if (!['VIGENTE', 'NO VIGENTE', 'CANCELADA'].includes(value)) {
             throw new Error(`El estado de la póliza <${value}> no es válido`);
         }
     }
