@@ -1,5 +1,4 @@
 import { Client } from "./Client";
-import { PeriodInssuance } from "./ValueObjects/PeriodInssuance";
 import { PolicyId } from "./ValueObjects/PolicyId";
 import { PolicyPremium } from "./ValueObjects/PolicyPremium";
 import { PolicyStatus } from "./ValueObjects/PolicyStatus";
@@ -11,15 +10,14 @@ export class Policy {
         private readonly _id: PolicyId, 
         private readonly _price: PolicyPremium, 
         private readonly _client: Client, 
-        private readonly _startDate: Date, 
-        private readonly _endDate: Date, 
-        private readonly _status: PolicyStatus
+        private _startDate: Date, 
+        private _endDate: Date, 
+        private _status: PolicyStatus
     ) {}
 
     public static create(id: string, amount: number, currency: string, client: Client, startDate: Date, endDate: Date, status: string) {
         const policyId = new PolicyId(id);
         const premium = new PolicyPremium(amount, currency);
-        const period = new PeriodInssuance(startDate, endDate);
         const policyStatus = new PolicyStatus(status);
 
         if (startDate > endDate) {
@@ -29,12 +27,30 @@ export class Policy {
         return new Policy(policyId, premium, client, startDate, endDate, policyStatus);
     }
 
+    public cancel(): void {
+        if (this._status.value == 'CANCELADA') {
+            throw new Error(`La póliza ya está cancelada`);
+        }
+
+        this._status = new PolicyStatus('CANCELADA');
+        this._endDate = new Date(2025, 12, 8);
+
+    }
+
     public getId(): string {
         return this._id.value;
     }
 
     public getPrice(): number {
         return this._price.amount;
+    }
+
+    public getStatus(): string {
+        return this._status.value;
+    }
+
+    public getEndDate(): Date {
+        return this._endDate;
     }
 
     public toPrimitives(): any {
