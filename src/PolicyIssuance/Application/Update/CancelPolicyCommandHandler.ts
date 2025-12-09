@@ -16,6 +16,12 @@ export class CancelPolicyCommandHandler {
         // 2. actuar (modificación de eestado)
         policy.cancel();
 
+        // Verificar pull de eventos
+        const arr = policy.pullDomainEvents();
+        console.log("Eventos de dominio 1: ", arr);
+        // const arr2 = policy.pullDomainEvents();
+        // console.log("Eventos de dominio 2: ", arr2);
+
         // 3. Persistir (guardar)
         await this._repository.save(policy);
 

@@ -2,9 +2,11 @@ import { Client } from "./Client";
 import { PolicyId } from "./ValueObjects/PolicyId";
 import { PolicyPremium } from "./ValueObjects/PolicyPremium";
 import { PolicyStatus } from "./ValueObjects/PolicyStatus";
+import { AggregateRoot } from "../../Shared/Domain/AggregateRoot";
+import { PolicyCancelled } from "./Events/PolicyCancelled";
 
 // 1
-export class Policy {
+export class Policy extends AggregateRoot{
 
     private constructor(
         private readonly _id: PolicyId, 
@@ -13,7 +15,9 @@ export class Policy {
         private _startDate: Date, 
         private _endDate: Date, 
         private _status: PolicyStatus
-    ) {}
+    ) {
+        super();
+    }
 
     public static create(id: string, amount: number, currency: string, client: Client, startDate: Date, endDate: Date, status: string) {
         const policyId = new PolicyId(id);
@@ -35,6 +39,8 @@ export class Policy {
         this._status = new PolicyStatus('CANCELADA');
         this._endDate = new Date(2025, 12, 8);
 
+        // Registra que algo pasó en el bus de eventos (DomainEvent)
+        this.record(new PolicyCancelled(this._id.value, this._endDate));
     }
 
     public getId(): string {
