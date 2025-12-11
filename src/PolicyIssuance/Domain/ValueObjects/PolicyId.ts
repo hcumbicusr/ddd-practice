@@ -1,17 +1,8 @@
-export class PolicyId {
-    readonly value: string;
+import { Uuid } from "../../../Shared/Domain/ValueObject/Uuid";
 
+export class PolicyId  extends Uuid{
     constructor(value: string) {
-        this.validValue(value);
-        this.value = value;
+        super(value);
     }
     
-    private validValue(value: string): void {
-        if (value.trim() === "") {
-            throw new Error(`El valor no puede estar vacío`);
-        }
-        if (value === undefined || value === null) {
-            throw new Error(`No valor no ha sido definido`);
-        }
-    }
 }

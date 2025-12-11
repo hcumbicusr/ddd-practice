@@ -17,7 +17,7 @@ export class InMemoryRepositoryImpl implements PolicyRepository {
     find(id: PolicyId): Promise<Policy | null> {
         return new Promise((resolve, reject) => {
             const client:Client = {name: new StringValue('Henry C'), email: new ClientEmail('hc@gmail.com')};
-            const policyData = Policy.create('0001', 2000, 'PEN', client, new Date(2024,10,12), new Date(2030, 10, 12), 'VIGENTE');
+            const policyData = Policy.create('cda88888-5c43-4bd4-b018-6d905e23721d', 2000, 'PEN', client, new Date(2024,10,12), new Date(2030, 10, 12), 'VIGENTE');
             console.log(`Póliza encontrada id <${id.value}>`);
             setTimeout(() => {
                 resolve(policyData);
